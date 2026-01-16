@@ -1,0 +1,188 @@
+.container {
+    width: 100vw;
+    height: 91vh;
+    padding: 3px;
+    display: flex;
+    flex-direction: column;
+}
+.btns-wrapper-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 8px;
+}
+
+.btns-wrapper {
+    overflow: hidden;
+    white-space: nowrap;
+    flex-grow: 1; 
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+.btns {
+    display: flex;
+    gap: 24px;
+    font-family: "Fjalla One", sans-serif;
+}
+
+.tag {
+    width: 7%;
+    border: none;
+    outline: none;
+    padding: 8px;
+    font-size: 26px;
+    font-family: "Fjalla One", sans-serif;
+}
+
+.btns button {
+    border: none;
+    outline: none;
+    padding: 8px;
+    border-radius: 8px;
+    background: linear-gradient(to right, #c084fc, #db2777);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 20px;
+
+}
+
+.btns button:hover {
+    background: linear-gradient(to right, #dbbef8, #fb61a6);
+}
+
+.scroll-btn {
+    display: none;
+    border: none;
+    outline: none;
+    background-color: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 1;
+}
+
+.scroll-btn.left {
+    position: relative;
+}
+
+.scroll-btn.right {
+    position: relative;
+}
+
+.btns-wrapper-container:hover .scroll-btn {
+    opacity: 1; /* Buttons visible on hover */
+}
+
+.imagecontainer {
+    height: auto;
+    margin: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: "Fjalla One", sans-serif;
+    font-size: 32px;
+}
+
+.imagecontainer .images {
+    font-size: 12px;
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: appear 1s ease-in-out; 
+}
+
+.imagecontainer .images img {
+    width: 350px;
+    height: 250px;
+    padding: 8px;
+}
+
+.each-img {
+    animation: appear 1s ease-in-out; /* Corrected animation name */
+    animation-timeline:view();
+    animation-range:entry 0;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 450px) {
+    .container {
+        padding: 12px 5px;
+        height: auto;
+    }
+    .scroll-btn{
+        display: block;
+    }
+    .imagecontainer .images {
+        height: auto;
+    }
+
+    .btns{
+        gap: 18px;
+    }
+
+    .btns button{
+        font-size: 16px;
+    }
+
+    .btns button {
+        border: 2px solid #ccc;
+    }
+
+    .tag {
+        margin-right: 10px;
+        font-size: 20px;
+    }
+
+    .imagecontainer .images img {
+        width: 100%;
+    }
+}
+
+@media (min-height: 809px) {
+    .container {
+        height: auto;
+    }
+
+    .btns button,
+    .btns .tag {
+        font-size: 16px;
+    }
+
+    .btns button {
+        border: 2px solid #ccc;
+    }
+
+    .tag {
+        padding-right: 0px;
+        font-size: 20px;
+    }
+
+    .imagecontainer .images img {
+        width: 100%;
+    }
+}
+
+@media (max-width: 350px) {
+    .container {
+        padding: 15px;
+        height: auto;
+        width: 110vw;
+    }
+
+    .imagecontainer .images {
+        height: auto;
+    }
+}
